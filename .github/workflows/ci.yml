@@ -21,17 +21,17 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        working-directory: SampleSite
+        working-directory: sampleSite
         run: npm install
 
       - name: Build app
-        working-directory: SampleSite
+        working-directory: sampleSite
         run: npm run build
 
       - name: Run tests
-        working-directory: SampleSite
+        working-directory: sampleSite
         run: npm test
 
       - name: Workflow status
         if: success()
-        run: echo "Workflow OK: dependencies installed, build passed, tests passed."
+        run: echo 'Workflow OK: dependencies installed, build passed, tests passed.'
