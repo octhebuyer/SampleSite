@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: 18
           cache: npm
+          cache-dependency-path: sampleSite/package-lock.json
 
       - name: Install dependencies
         working-directory: sampleSite
@@ -31,6 +32,12 @@ jobs:
       - name: Run tests
         working-directory: sampleSite
         run: npm test
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: sampleSite/dist
 
       - name: Workflow status
         if: success()
