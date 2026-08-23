@@ -1,0 +1,40 @@
+name: Teste de Deploy para GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+
+# Permissões necessárias para publicar no GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # 1. Compilação / Validação dos ficheiros
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Preparar artefacto para o Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.' # Caminho da pasta do seu site (onde está o index.html)
+
+  # 2. Publicação (Ficará PENDENTE de aprovação manual)
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages # Liga o job às regras de proteção deste ambiente
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
