@@ -34,4 +34,4 @@ jobs:
 
       - name: Workflow status
         if: success()
-        run: echo 'Workflow OK: dependencies installed, build passed, tests passed.'
+        run: echo "Workflow OK dependencies installed, build passed, tests passed.""
