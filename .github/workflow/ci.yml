@@ -21,15 +21,15 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        working-directory: sampleSite
+        working-directory: SampleSite
         run: npm install
 
       - name: Build app
-        working-directory: sampleSite
+        working-directory: SampleSite
         run: npm run build
 
       - name: Run tests
-        working-directory: sampleSite
+        working-directory: SampleSite
         run: npm test
 
       - name: Workflow status
